@@ -49,8 +49,9 @@ export default function Sidebar({ isOpen, onClose }) {
                 <nav className="space-y-1 p-3">
                     {NAV_ITEMS.map((item) => {
                         const isActive =
-                            pathname === item.href ||
-                            (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
+                            item.href === "/employees"
+                                ? pathname === "/employees"
+                                : pathname === item.href || pathname.startsWith(`${item.href}/`);
 
                         return (
                             <Link
@@ -59,7 +60,7 @@ export default function Sidebar({ isOpen, onClose }) {
                                 onClick={onClose}
                                 className={`block rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
                                     isActive
-                                        ? "bg-slate-900 text-white"
+                                        ? "bg-sky-800 text-white"
                                         : "text-slate-700 hover:bg-slate-100"
                                 }`}
                             >
