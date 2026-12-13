@@ -52,75 +52,179 @@ export default function ProfilePage() {
     return (
         <DashboardShell>
             <div className="mx-auto max-w-3xl space-y-6">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <h2 className="text-xl font-bold tracking-tight text-slate-900">
-                            Profile
-                        </h2>
-                        <p className="text-sm text-slate-500">
-                            Manage your account details and active workspace session.
-                        </p>
+                {/* পেজ হেডার */}
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-start gap-3.5">
+                        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-800 ring-1 ring-inset ring-sky-200/80">
+                            <svg
+                                className="h-5 w-5"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                                />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                                Account <span className="text-sky-800">Profile</span>
+                            </h2>
+                            <p className="mt-0.5 text-sm text-slate-500">
+                                Manage your account details and active workspace session.
+                            </p>
+                        </div>
                     </div>
 
                     <Link href="/employees">
-                        <Button variant="outline">Back to Employees</Button>
+                        <Button variant="outline" className="inline-flex items-center gap-1.5">
+                            <svg
+                                className="h-4 w-4 text-slate-500"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                                />
+                            </svg>
+                            Back to Employees
+                        </Button>
                     </Link>
                 </div>
 
+                {/* প্রোফাইল কার্ড */}
                 <Card>
-                    <div className="flex flex-col gap-4 border-b border-slate-200 pb-5 sm:flex-row sm:items-center sm:justify-between">
+                    {/* উপরের আইডেন্টিটি ও সাইন-আউট অংশ */}
+                    <div className="flex flex-col gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-4">
-                            <div className="flex h-14 w-14 items-center justify-center rounded-full bg-sky-800 text-lg font-bold text-white">
+                            <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-700 to-sky-900 text-xl font-bold text-white shadow-sm ring-4 ring-sky-50">
                                 {profile.name.charAt(0).toUpperCase()}
                             </div>
 
                             <div>
                                 <div className="flex flex-wrap items-center gap-2.5">
-                                    <h3 className="text-lg font-semibold text-slate-900">
+                                    <h3 className="text-lg font-bold text-slate-900 sm:text-xl">
                                         {profile.name}
                                     </h3>
                                     <StatusBadge status="active" />
                                 </div>
-                                <p className="text-sm text-slate-500">{profile.role}</p>
+                                <p className="mt-0.5 text-sm font-medium text-slate-500">
+                                    {profile.role}
+                                </p>
                             </div>
                         </div>
 
-                        <Button variant="outline" onClick={handleSignOut}>
+                        <Button
+                            variant="outline"
+                            onClick={handleSignOut}
+                            className="inline-flex items-center gap-1.5 border-slate-200 text-slate-700 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
+                        >
+                            <svg
+                                className="h-4 w-4"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                                />
+                            </svg>
                             Sign Out
                         </Button>
                     </div>
 
-                    <dl className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-                        <div>
-                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                                Email Address
-                            </dt>
-                            <dd className="mt-1 text-sm text-slate-900">{profile.email}</dd>
-                        </div>
+                    {/* বিস্তারিত তথ্য সেকশন */}
+                    <div className="mt-6">
+                        <h4 className="mb-4 text-xs font-semibold tracking-wider text-sky-800 uppercase">
+                            Workspace &amp; Contact Information
+                        </h4>
 
-                        <div>
-                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                                Role
-                            </dt>
-                            <dd className="mt-1 text-sm text-slate-900">{profile.role}</dd>
-                        </div>
+                        <dl className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            {/* Email Address */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Email Address
+                                    </dt>
+                                    <dd className="mt-0.5 truncate text-sm font-medium text-slate-900">
+                                        {profile.email}
+                                    </dd>
+                                </div>
+                            </div>
 
-                        <div>
-                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                                Department
-                            </dt>
-                            <dd className="mt-1 text-sm text-slate-900">Human Resources</dd>
-                        </div>
+                            {/* Role */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Role
+                                    </dt>
+                                    <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                                        {profile.role}
+                                    </dd>
+                                </div>
+                            </div>
 
-                        <div>
-                            <dt className="text-xs font-medium uppercase tracking-wide text-slate-400">
-                                Office Location
-                            </dt>
-                            <dd className="mt-1 text-sm text-slate-900">Dhaka, Bangladesh</dd>
-                        </div>
-                    </dl>
+                            {/* Department */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Department
+                                    </dt>
+                                    <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                                        Human Resources
+                                    </dd>
+                                </div>
+                            </div>
+
+                            {/* Office Location */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Office Location
+                                    </dt>
+                                    <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                                        Dhaka, Bangladesh
+                                    </dd>
+                                </div>
+                            </div>
+                        </dl>
+                    </div>
                 </Card>
             </div>
         </DashboardShell>
+
     );
 }

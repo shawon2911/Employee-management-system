@@ -54,9 +54,18 @@ export default function Header({ onMenuClick, user }) {
                 >
                     ☰
                 </button>
-                <h1 className="text-base font-semibold text-slate-800 sm:text-lg">
-                    Employee Management
-                </h1>
+                <div className="flex items-center gap-3">
+
+                    <div>
+                        <h1 className="text-base font-bold leading-tight tracking-tight text-slate-900 sm:text-lg">
+                            Employee Management
+                        </h1>
+                        <p className="hidden text-xs text-slate-500 sm:block">
+                            HR Operations &amp; Staff Directory
+                        </p>
+                    </div>
+                </div>
+
             </div>
 
             <div className="flex items-center gap-3">
@@ -74,18 +83,31 @@ export default function Header({ onMenuClick, user }) {
                         type="button"
                         variant="outline"
                         onClick={() => setShowResetDialog(true)}
-                        className="border-sky-800/30 text-sky-800 hover:bg-sky-50"
+                        className="border-sky-800/30  hover:border-sky-300- hover:bg-sky-50 hover:text-sky-600"
                     >
                         Reset Data
                     </Button>
                 </div>
-                <button
-                    type="button"
+                <Button
+                    variant="outline"
                     onClick={handleLogout}
-                    className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium bg-red-800 hover:bg-red-700 text-white hover:scale-[1.050]"
+                    className="inline-flex items-center gap-1.5 border-slate-200 text-slate-700 hover:border-red-200 hover:bg-red-50 hover:text-red-600"
                 >
-                    Logout
-                </button>
+                    <svg
+                        className="h-4 w-4"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                        stroke="currentColor"
+                        strokeWidth="2"
+                    >
+                        <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
+                        />
+                    </svg>
+                    Sign Out
+                </Button>
             </div>
 
             <ConfirmationDialog

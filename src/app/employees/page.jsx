@@ -188,13 +188,19 @@ export default function EmployeesPage() {
             <div className="space-y-6">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
-                        <h2 className="text-xl font-bold tracking-tight text-slate-900">
-                            Employees
-                        </h2>
-                        <p className="text-sm text-slate-500">
-                            Showing {filteredEmployees.length} of {employees.length} employees
+                        <div className="flex items-center gap-2.5">
+                            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                                Employees
+                            </h2>
+                            <span className="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-800 ring-1 ring-inset ring-sky-200">
+            {filteredEmployees.length} / {employees.length}
+        </span>
+                        </div>
+                        <p className="mt-1 text-sm text-slate-500">
+                            Manage staff profiles, departments, and active status.
                         </p>
                     </div>
+
 
                     <Link href="/employees/create">
                         <Button className="bg-sky-800 hover:bg-sky-900 focus:ring-sky-800">

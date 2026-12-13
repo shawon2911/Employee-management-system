@@ -27,6 +27,7 @@ export default function CreateEmployeePage() {
         role: "",
         city: "",
         status: "active",
+        joinedAt: "",
     });
 
     const [errors, setErrors] = useState({});
@@ -77,6 +78,7 @@ export default function CreateEmployeePage() {
 
         setIsSubmitting(true);
         createEmployee(formData);
+        setIsSubmitting(false);
         router.push("/employees");
         router.refresh();
     };
@@ -84,92 +86,157 @@ export default function CreateEmployeePage() {
     return (
         <DashboardShell>
             <div className="mx-auto max-w-2xl space-y-6">
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                    <div>
-                        <h2 className="text-xl font-bold tracking-tight text-slate-900">
-                            Add Employee
-                        </h2>
-                        <p className="text-sm text-slate-500">
-                            Create a new employee record and save it to local storage.
-                        </p>
+                {/* আপডেট করা প্রফেশনাল পেজ হেডার */}
+                <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                    <div className="flex items-start gap-3.5">
+                        <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-800 ring-1 ring-inset ring-sky-200/80">
+                            <svg
+                                className="h-5 w-5"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"
+                                />
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                                Add <span className="text-sky-800">Employee</span>
+                            </h2>
+                            <p className="mt-0.5 text-sm text-slate-500">
+                                Create a new employee profile and save it to your directory.
+                            </p>
+                        </div>
                     </div>
 
                     <Link href="/employees">
-                        <Button variant="outline">Back to Employees</Button>
+                        <Button variant="outline" className="inline-flex items-center gap-1.5">
+                            <svg
+                                className="h-4 w-4 text-slate-500"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M10 19l-7-7m0 0l7-7m-7 7h18"
+                                />
+                            </svg>
+                            Back to Employees
+                        </Button>
                     </Link>
                 </div>
 
-                <Card title="Employee Information">
-                    <form onSubmit={handleSubmit} noValidate className="space-y-4">
-                        <TextField
-                            label="Full Name"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                            placeholder="e.g. Tanvir Ahmed"
-                            error={errors.name}
-                            required
-                        />
+                {/* ফর্ম কার্ড */}
+                <Card
+                    title="Employee Information"
+                    subtitle="Fields marked as required must be filled before saving."
+                >
+                    <form onSubmit={handleSubmit} noValidate className="space-y-6">
+                        {/* সেকশন ১: মূল তথ্য ও পদবি */}
+                        <div className="space-y-4">
+                            <div className="border-b border-slate-100 pb-2">
+                                <h3 className="text-xs font-semibold tracking-wider text-sky-800 uppercase">
+                                    Basic &amp; Role Details
+                                </h3>
+                            </div>
 
-                        <TextField
-                            label="Email"
-                            name="email"
-                            type="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                            placeholder="e.g. tanvir@company.com"
-                            error={errors.email}
-                            required
-                        />
-
-                        <Select
-                            label="Department"
-                            name="department"
-                            value={formData.department}
-                            onChange={handleChange}
-                            options={departmentOptions}
-                            placeholder="Select Department"
-                            error={errors.department}
-                            required
-                        />
-
-                        <TextField
-                            label="Role / Designation"
-                            name="role"
-                            value={formData.role}
-                            onChange={handleChange}
-                            placeholder="e.g. Frontend Engineer"
-                            error={errors.role}
-                            required
-                        />
-
-                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                             <TextField
-                                label="Phone"
-                                name="phone"
-                                value={formData.phone}
+                                label="Full Name"
+                                name="name"
+                                value={formData.name}
                                 onChange={handleChange}
-                                placeholder="+880 1700-000000"
+                                placeholder="e.g. Tanvir Ahmed"
+                                error={errors.name}
+                                required
                             />
 
                             <TextField
-                                label="City"
-                                name="city"
-                                value={formData.city}
+                                label="Email"
+                                name="email"
+                                type="email"
+                                value={formData.email}
                                 onChange={handleChange}
-                                placeholder="Dhaka"
+                                placeholder="e.g. tanvir@company.com"
+                                error={errors.email}
+                                required
                             />
 
                             <Select
-                                label="Status"
-                                name="status"
-                                value={formData.status}
+                                label="Department"
+                                name="department"
+                                value={formData.department}
                                 onChange={handleChange}
-                                options={STATUS_OPTIONS}
+                                options={departmentOptions}
+                                placeholder="Select Department"
+                                error={errors.department}
+                                required
+                            />
+
+                            <TextField
+                                label="Role / Designation"
+                                name="role"
+                                value={formData.role}
+                                onChange={handleChange}
+                                placeholder="e.g. Frontend Engineer"
+                                error={errors.role}
+                                required
+                            />
+
+                            <TextField
+                                label="Joining Date (Optional)"
+                                name="joinedAt"
+                                type="date"
+                                value={formData.joinedAt}
+                                onChange={handleChange}
                             />
                         </div>
 
-                        <div className="flex items-center justify-end gap-2.5 pt-2">
+                        {/* সেকশন ২: যোগাযোগ ও স্ট্যাটাস */}
+                        <div className="space-y-4">
+                            <div className="border-b border-slate-100 pb-2">
+                                <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
+                                    Contact &amp; Status
+                                </h3>
+                            </div>
+
+                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                                <TextField
+                                    label="Phone"
+                                    name="phone"
+                                    value={formData.phone}
+                                    onChange={handleChange}
+                                    placeholder="+880 1700-000000"
+                                />
+
+                                <TextField
+                                    label="City"
+                                    name="city"
+                                    value={formData.city}
+                                    onChange={handleChange}
+                                    placeholder="Dhaka"
+                                />
+
+                                <Select
+                                    label="Status"
+                                    name="status"
+                                    value={formData.status}
+                                    onChange={handleChange}
+                                    options={STATUS_OPTIONS}
+                                />
+                            </div>
+                        </div>
+
+                        {/* অ্যাকশন বাটন ফুটার */}
+                        <div className="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
                             <Link href="/employees">
                                 <Button type="button" variant="outline">
                                     Cancel
@@ -179,15 +246,28 @@ export default function CreateEmployeePage() {
                             <Button
                                 type="submit"
                                 disabled={isSubmitting}
-                                className="bg-sky-800 hover:bg-sky-900 focus:ring-sky-800"
+                                className="inline-flex items-center gap-1.5 bg-sky-800 px-5 hover:bg-sky-900 focus:ring-sky-800"
                             >
+                                <svg
+                                    className="h-4 w-4"
+                                    fill="none"
+                                    viewBox="0 0 24 24"
+                                    stroke="currentColor"
+                                    strokeWidth="2"
+                                >
+                                    <path
+                                        strokeLinecap="round"
+                                        strokeLinejoin="round"
+                                        d="M5 13l4 4L19 7"
+                                    />
+                                </svg>
                                 {isSubmitting ? "Saving..." : "Save Employee"}
                             </Button>
                         </div>
                     </form>
                 </Card>
-
             </div>
         </DashboardShell>
+
     );
 }

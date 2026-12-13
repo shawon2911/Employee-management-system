@@ -32,10 +32,36 @@ export default function Sidebar({ isOpen, onClose }) {
                     <Link
                         href="/dashboard"
                         onClick={onClose}
-                        className="text-lg font-bold tracking-tight text-slate-900"
+                        className="group flex items-center gap-3 focus:outline-none"
                     >
-                        HR Desk
+                        {/* ব্র্যান্ড আইকন ব্যাজ */}
+                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-800 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+                            <svg
+                                className="h-5 w-5"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                stroke="currentColor"
+                                strokeWidth="2"
+                            >
+                                <path
+                                    strokeLinecap="round"
+                                    strokeLinejoin="round"
+                                    d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"
+                                />
+                            </svg>
+                        </div>
+
+                        {/* টাইটেল ও সাবটাইটেল */}
+                        <div className="flex flex-col">
+        <span className="text-lg font-extrabold leading-none tracking-tight text-slate-800">
+            HR <span className="text-sky-800">Desk</span>
+        </span>
+                            <span className="mt-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+            People Portal
+        </span>
+                        </div>
                     </Link>
+
                     <button
                         type="button"
                         onClick={onClose}
