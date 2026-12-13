@@ -25,6 +25,9 @@ function mapDummyUserToEmployee(user, index) {
         city: user.address?.city || "",
         companyName: user.company?.name || "Company",
         joinedAt: "2025-01-15",
+        gender: user.gender || "other",
+        age: Number(user.age) || 28,
+        systemRole: user.role || "user",
     };
 }
 
