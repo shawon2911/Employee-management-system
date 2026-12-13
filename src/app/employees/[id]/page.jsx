@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import EmployeeDetailsClient from "@/components/Employees/EmployeeDetailsClient";
+import Loading from "@/app/loading";
 
 
 async function EmployeeDetailsWrapper({ params }) {
@@ -10,9 +11,7 @@ export default function EmployeeDetailsPage({ params }) {
     return (
         <Suspense
             fallback={
-                <div className="p-6 text-sm text-slate-500">
-                    Loading employee details...
-                </div>
+                <Loading />
             }
         >
             <EmployeeDetailsWrapper params={params} />

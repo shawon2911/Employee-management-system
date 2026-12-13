@@ -1,5 +1,6 @@
 import EditEmployeeClient from "@/components/Employees/EditEmployeeClient";
 import { Suspense } from "react";
+import Loading from "@/app/loading";
 
 
 
@@ -13,9 +14,7 @@ export default function EditEmployeePage({ params }) {
     return (
         <Suspense
             fallback={
-                <div className="p-6 text-sm text-slate-500">
-                    Loading edit form...
-                </div>
+                <Loading />
             }
         >
             <EditEmployeeWrapper params={params} />
