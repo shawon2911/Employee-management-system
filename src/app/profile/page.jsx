@@ -72,10 +72,10 @@ export default function ProfilePage() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                                Account <span className="text-sky-800">Profile</span>
+                            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+                                Account <span className="text-sky-800 dark:text-sky-600">Profile</span>
                             </h2>
-                            <p className="mt-0.5 text-sm text-slate-500">
+                            <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
                                 Manage your account details and active workspace session.
                             </p>
                         </div>
@@ -101,9 +101,8 @@ export default function ProfilePage() {
                     </Link>
                 </div>
 
-                {/* প্রোফাইল কার্ড */}
                 <Card>
-                    {/* উপরের আইডেন্টিটি ও সাইন-আউট অংশ */}
+
                     <div className="flex flex-col gap-4 border-b border-slate-100 pb-6 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex items-center gap-4">
                             <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-700 to-sky-900 text-xl font-bold text-white shadow-sm ring-4 ring-sky-50">
@@ -145,7 +144,7 @@ export default function ProfilePage() {
                         </Button>
                     </div>
 
-                    {/* বিস্তারিত তথ্য সেকশন */}
+
                     <div className="mt-6">
                         <h4 className="mb-4 text-xs font-semibold tracking-wider text-sky-800 uppercase">
                             Workspace &amp; Contact Information

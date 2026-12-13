@@ -6,6 +6,7 @@ import {useState} from "react";
 import {fetchAndSyncEmployees} from "@/lib/employees";
 import Button from "@/components/ui/Button";
 import ConfirmationDialog from "@/components/ui/ConfirmationDialog";
+import ThemeToggle from "@/components/ui/ThemeToggle";
 
 export default function Header({ onMenuClick, user }) {
     const router = useRouter();
@@ -46,7 +47,7 @@ export default function Header({ onMenuClick, user }) {
     };
 
     return (
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between border-b border-slate-200 bg-white dark:bg-slate-900 dark:border-slate-800 px-4 sm:px-6">
             <div className="flex items-center gap-3">
                 <button
                     type="button"
@@ -59,10 +60,10 @@ export default function Header({ onMenuClick, user }) {
                 <div className="flex items-center gap-3">
 
                     <div>
-                        <h1 className="text-base font-bold leading-tight tracking-tight text-slate-900 sm:text-lg">
+                        <h1 className="text-base font-bold leading-tight tracking-tight text-slate-900 dark:text-slate-100 sm:text-lg">
                             Employee Management
                         </h1>
-                        <p className="hidden text-xs text-slate-500 sm:block">
+                        <p className="hidden text-xs text-slate-500 dark:text-slate-400 sm:block">
                             HR Operations &amp; Staff Directory
                         </p>
                     </div>
@@ -167,6 +168,8 @@ export default function Header({ onMenuClick, user }) {
                         </div>
                     )}
                 </div>
+
+                <ThemeToggle />
 
 
                 <div className="flex items-center gap-2.5">

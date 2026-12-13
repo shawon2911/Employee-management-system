@@ -24,7 +24,7 @@ export default function Sidebar({ isOpen, onClose }) {
             )}
 
             <aside
-                className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r border-slate-200 bg-white transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0 ${
+                className={`fixed inset-y-0 left-0 z-40 w-64 transform border-r bg-white border-slate-200 dark:bg-slate-900 dark:border-slate-800 transition-transform duration-200 lg:sticky lg:top-0 lg:h-screen lg:shrink-0 lg:translate-x-0 ${
                     isOpen ? "translate-x-0" : "-translate-x-full"
                 }`}
             >
@@ -54,8 +54,8 @@ export default function Sidebar({ isOpen, onClose }) {
 
                         {/* টাইটেল ও সাবটাইটেল */}
                         <div className="flex flex-col">
-        <span className="text-lg font-extrabold leading-none tracking-tight text-slate-800">
-            HR <span className="text-sky-800">Desk</span>
+        <span className="text-lg font-extrabold leading-none tracking-tight text-slate-800 dark:text-white">
+            HR <span className="text-sky-800 dark:text-sky-500">Desk</span>
         </span>
                             <span className="mt-1 text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
             People Portal
@@ -87,8 +87,8 @@ export default function Sidebar({ isOpen, onClose }) {
                                 onClick={onClose}
                                 className={`block rounded-lg px-3.5 py-2.5 text-sm font-medium transition ${
                                     isActive
-                                        ? "bg-sky-800 text-white"
-                                        : "text-slate-700 hover:bg-slate-100"
+                                        ? "bg-sky-800 text-white dark:bg-sky-600 dark:text-white"
+                                        : "text-slate-700 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800"
                                 }`}
                             >
                                 {item.label}

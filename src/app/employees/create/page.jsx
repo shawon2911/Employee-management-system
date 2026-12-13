@@ -86,7 +86,7 @@ export default function CreateEmployeePage() {
     return (
         <DashboardShell>
             <div className="mx-auto max-w-2xl space-y-6">
-                {/* আপডেট করা প্রফেশনাল পেজ হেডার */}
+
                 <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-start gap-3.5">
                         <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-800 ring-1 ring-inset ring-sky-200/80">
@@ -106,10 +106,10 @@ export default function CreateEmployeePage() {
                         </div>
 
                         <div>
-                            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                                Add <span className="text-sky-800">Employee</span>
+                            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+                                Add <span className="text-sky-800 dark:text-sky-600">Employee</span>
                             </h2>
-                            <p className="mt-0.5 text-sm text-slate-500">
+                            <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
                                 Create a new employee profile and save it to your directory.
                             </p>
                         </div>
@@ -135,13 +135,13 @@ export default function CreateEmployeePage() {
                     </Link>
                 </div>
 
-                {/* ফর্ম কার্ড */}
+
                 <Card
                     title="Employee Information"
                     subtitle="Fields marked as required must be filled before saving."
                 >
                     <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                        {/* সেকশন ১: মূল তথ্য ও পদবি */}
+
                         <div className="space-y-4">
                             <div className="border-b border-slate-100 pb-2">
                                 <h3 className="text-xs font-semibold tracking-wider text-sky-800 uppercase">
@@ -200,7 +200,7 @@ export default function CreateEmployeePage() {
                             />
                         </div>
 
-                        {/* সেকশন ২: যোগাযোগ ও স্ট্যাটাস */}
+
                         <div className="space-y-4">
                             <div className="border-b border-slate-100 pb-2">
                                 <h3 className="text-xs font-semibold tracking-wider text-slate-500 uppercase">
@@ -235,7 +235,7 @@ export default function CreateEmployeePage() {
                             </div>
                         </div>
 
-                        {/* অ্যাকশন বাটন ফুটার */}
+
                         <div className="flex items-center justify-end gap-3 border-t border-slate-100 pt-5">
                             <Link href="/employees">
                                 <Button type="button" variant="outline">

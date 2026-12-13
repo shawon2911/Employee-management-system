@@ -189,21 +189,21 @@ export default function EmployeesPage() {
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div>
                         <div className="flex items-center gap-2.5">
-                            <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                            <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100  sm:text-2xl">
                                 Employees
                             </h2>
                             <span className="inline-flex items-center rounded-full bg-sky-50 px-2.5 py-0.5 text-xs font-semibold text-sky-800 ring-1 ring-inset ring-sky-200">
             {filteredEmployees.length} / {employees.length}
         </span>
                         </div>
-                        <p className="mt-1 text-sm text-slate-500">
+                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 ">
                             Manage staff profiles, departments, and active status.
                         </p>
                     </div>
 
 
                     <Link href="/employees/create">
-                        <Button className="bg-sky-800 hover:bg-sky-900 focus:ring-sky-800">
+                        <Button className="bg-sky-800 hover:bg-sky-900 dark:bg-sky-700  focus:ring-sky-800">
                             Add Employee
                         </Button>
                     </Link>
@@ -277,7 +277,7 @@ export default function EmployeesPage() {
                         />
 
                         <div className="flex flex-col items-center justify-between gap-3 sm:flex-row">
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-slate-500 dark:text-slate-300 ">
                                 Page {safePage} of {totalPages}
                             </p>
 

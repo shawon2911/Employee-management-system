@@ -103,7 +103,7 @@ export default function DashboardPage() {
 
     return (
         <DashboardShell>
-            <div className="space-y-6">
+            <div className="space-y-6 ">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-start gap-3.5">
                         <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-800 ring-1 ring-inset ring-sky-200/80">
@@ -124,15 +124,15 @@ export default function DashboardPage() {
 
                         <div>
                             <div className="flex flex-wrap items-center gap-2.5">
-                                <h2 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                                    Dashboard <span className="text-sky-800">Overview</span>
+                                <h2 className="text-xl font-bold tracking-tight text-slate-900 dark:text-slate-100 sm:text-2xl">
+                                    Dashboard <span className="text-sky-800 dark:text-sky-600">Overview</span>
                                 </h2>
                                 <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 ring-1 ring-inset ring-emerald-200">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                 Live Summary
             </span>
                             </div>
-                            <p className="mt-1 text-sm text-slate-500">
+                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                                 Quick summary of employees and department distribution.
                             </p>
                         </div>
