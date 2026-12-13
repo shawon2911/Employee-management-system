@@ -55,6 +55,7 @@ export default function LoginPage() {
 
         setIsSubmitting(true);
         loginUser(formData);
+        setIsSubmitting(false);
         router.push("/dashboard");
         router.refresh();
     };

@@ -1,18 +1,46 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import {usePathname, useRouter} from "next/navigation";
+import {useState} from "react";
+import {fetchAndSyncEmployees} from "@/lib/employees";
+import Button from "@/components/ui/Button";
+import ConfirmationDialog from "@/components/ui/ConfirmationDialog";
 
 export default function Header({ onMenuClick, user }) {
     const router = useRouter();
+    const pathname = usePathname();
+
+    const [showResetDialog, setShowResetDialog] = useState(false);
+    const [isResetting, setIsResetting] = useState(false);
+
+
 
     const handleLogout = () => {
         if (typeof window !== "undefined") {
             localStorage.removeItem("ems_auth_user");
             document.cookie = "ems_auth=; path=/; max-age=0";
         }
-        router.push("/login");
+        // router.push("/login");
+        window.location.href = "/login";
         router.refresh();
+    };
+
+
+    const handleConfirmReset = async () => {
+        setIsResetting(true);
+        try {
+            await fetchAndSyncEmployees({ forceRefresh: true });
+            setShowResetDialog(false);
+
+            if (pathname?.startsWith("/employees")) {
+                router.refresh();
+                window.location.reload();
+            }
+        }
+         finally {
+            setIsResetting(false);
+        }
     };
 
     return (
@@ -40,6 +68,17 @@ export default function Header({ onMenuClick, user }) {
                        {user?.email || "HR Admin"}
                    </Link>
                </div>
+
+                <div className="flex items-center gap-2.5">
+                    <Button
+                        type="button"
+                        variant="outline"
+                        onClick={() => setShowResetDialog(true)}
+                        className="border-sky-800/30 text-sky-800 hover:bg-sky-50"
+                    >
+                        Reset Data
+                    </Button>
+                </div>
                 <button
                     type="button"
                     onClick={handleLogout}
@@ -48,6 +87,20 @@ export default function Header({ onMenuClick, user }) {
                     Logout
                 </button>
             </div>
+
+            <ConfirmationDialog
+                isOpen={showResetDialog}
+                title="Reset Employee Data"
+                message="This will replace local employee changes with fresh data from the API. Continue?"
+                confirmText="Reset"
+                cancelText="Cancel"
+                variant="danger"
+                isLoading={isResetting}
+                onConfirm={handleConfirmReset}
+                onCancel={() => setShowResetDialog(false)}
+            />
         </header>
+
+
     );
 }

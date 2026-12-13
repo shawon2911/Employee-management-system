@@ -162,7 +162,7 @@ export default function EmployeesPage() {
             render: (row) => (
                 <div className="flex items-center gap-2">
                     <Link href={`/employees/${row.id}`}>
-                        <Button variant="outline" className="px-2.5 py-1 text-xs">
+                        <Button variant="outline" className="px-2.5 py-1 text-xs hover:bg-sky-800 hover:text-white">
                             View
                         </Button>
                     </Link>
