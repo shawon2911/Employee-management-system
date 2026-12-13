@@ -106,7 +106,7 @@ export default function DashboardAnalytics() {
     }
 
     return (
-        <div className="space-y-6">
+        <div className="space-y-6 md:mt-13">
             {/* রঙিন আইকনসহ সামারি কার্ড */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 {summaryCards.map((item) => (

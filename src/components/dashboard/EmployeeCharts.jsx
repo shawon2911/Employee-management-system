@@ -74,7 +74,7 @@ export default function EmployeeCharts({ employees = [] }) {
     }, [employees]);
 
     return (
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-2 md:mt-15 md:mb-10">
             {/* চার্ট ১: Department Bar Chart */}
             <Card title="Employees by Department" subtitle="Headcount distribution across teams">
                 <div className="mt-4 h-72 w-full">

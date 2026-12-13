@@ -141,7 +141,7 @@ export default function DashboardPage() {
 
                     <div className="flex flex-wrap gap-2.5">
                         <Link href="/employees">
-                            <Button variant="outline" className="hover:bg-sky-800 hover:text-white">View Employees</Button>
+                            <Button variant="outline" className="hover:shadow-md ">View Employees</Button>
                         </Link>
                         <Link href="/employees/create">
                             <Button variant="primary" className="bg-sky-800 hover:bg-sky-600 text-white">Add Employee</Button>

@@ -203,6 +203,108 @@ export default function ProfilePage() {
                                 </div>
                             </div>
 
+                            {/* 2. Employee ID */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M10 6H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V8a2 2 0 00-2-2h-5m-4 0V5a2 2 0 114 0v1m-4 0a2 2 0 104 0m-5 8a2 2 0 100-4 2 2 0 000 4zm0 0c1.306 0 2.417.835 2.83 2M9 14a3.001 3.001 0 00-2.83 2M15 11h3m-3 4h2" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Employee ID
+                                    </dt>
+                                    <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                                        EMP-HR-1042
+                                    </dd>
+                                </div>
+                            </div>
+
+                            {/* 3. Phone Number */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Phone Number
+                                    </dt>
+                                    <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                                        +880 1711-234567
+                                    </dd>
+                                </div>
+                            </div>
+
+                            {/* 4. Reporting Manager */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Reporting To
+                                    </dt>
+                                    <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                                        Nusrat Jahan (VP of People)
+                                    </dd>
+                                </div>
+                            </div>
+
+                            {/* 5. Joining Date */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Joined Date
+                                    </dt>
+                                    <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                                        14 March, 2023
+                                    </dd>
+                                </div>
+                            </div>
+
+                            {/* 6. Shift & Work Mode */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Work Schedule
+                                    </dt>
+                                    <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                                        Sun – Thu (9:30 AM – 6:30 PM)
+                                    </dd>
+                                </div>
+                            </div>
+
+                            {/* 7. Access Level */}
+                            <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
+                                    <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                                    </svg>
+                                </div>
+                                <div className="min-w-0">
+                                    <dt className="text-[11px] font-semibold tracking-wider text-slate-400 uppercase">
+                                        Access Level
+                                    </dt>
+                                    <dd className="mt-0.5 text-sm font-medium text-slate-900">
+                                        HR Admin (Full Permissions)
+                                    </dd>
+                                </div>
+                            </div>
+
                             {/* Office Location */}
                             <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-4">
                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white text-sky-800 shadow-2xs ring-1 ring-slate-200/70">
