@@ -1,6 +1,7 @@
 import EditEmployeeClient from "@/components/Employees/EditEmployeeClient";
 import { Suspense } from "react";
-import Loading from "@/app/loading";
+import Loading from "@/app/employees/[id]/loading";
+
 
 
 

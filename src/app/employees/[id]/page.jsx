@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import EmployeeDetailsClient from "@/components/Employees/EmployeeDetailsClient";
-import Loading from "@/app/loading";
+import Loading from "@/app/employees/[id]/loading";
+
 
 
 async function EmployeeDetailsWrapper({ params }) {
