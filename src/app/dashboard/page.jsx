@@ -149,28 +149,7 @@ export default function DashboardPage() {
                     </div>
                 </div>
 
-                {/*<div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">*/}
-                {/*    {SUMMARY_CARDS.map((item) => (*/}
-                {/*        <Card key={item.id} className="transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md">*/}
-                {/*            <div className="flex items-start justify-between gap-3">*/}
-                {/*                <div>*/}
-                {/*                    <p className="text-sm font-medium text-slate-500">{item.label}</p>*/}
-                {/*                    <p className="mt-2 text-3xl font-bold tracking-tight text-slate-900">*/}
-                {/*                        {item.value}*/}
-                {/*                    </p>*/}
-                {/*                </div>*/}
 
-                {/*                /!* রঙিন আইকন ও ব্যাকগ্রাউন্ড ব্যাজ *!/*/}
-                {/*                <div*/}
-                {/*                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ring-1 ring-inset ${item.iconBg}`}*/}
-                {/*                >*/}
-                {/*                    {item.icon}*/}
-                {/*                </div>*/}
-                {/*            </div>*/}
-
-                {/*            <p className="mt-3 text-xs text-slate-500">{item.note}</p>*/}
-                {/*        </Card>*/}
-                {/*    ))}*/}
                 {/*</div>*/}
 
                 <DashboardAnalytics />
