@@ -2,6 +2,8 @@
 
 A frontend HR Employee Management Dashboard built with **Next.js (App Router)**, **Tailwind CSS**, and **`localStorage`** persistence, backed by DummyJSON user data for initial seeding and reset support.
 
+**Live Demo:** https://employee-management-system-rust-five.vercel.app
+
 ## Features
 
 - **Authentication Flow:** Login (`/login`) and sign-out support using `ems_auth` session storage/cookie state, with clean redirect and loading state handling.
@@ -42,3 +44,16 @@ A frontend HR Employee Management Dashboard built with **Next.js (App Router)**,
 1. **Install dependencies:**
    ```bash
    npm install
+
+
+## Screenshots
+
+### HR Dashboard
+![Dashboard](./public/ss/dashboard.png)
+
+### Employee Table
+![Table](./public/ss/table.png)
+
+### Add Employee
+![Add Employee](./public/ss/add-emp.png)
+
