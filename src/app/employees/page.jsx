@@ -15,6 +15,7 @@ import {
     fetchAndSyncEmployees,
     getDepartmentOptions,
 } from "@/lib/employees";
+import {useEmployeeStore} from "@/store/useEmployeeStore";
 
 const PAGE_SIZE = 8;
 
@@ -24,9 +25,15 @@ const STATUS_OPTIONS = [
 ];
 
 export default function EmployeesPage() {
-    const [employees, setEmployees] = useState([]);
-    const [isLoading, setIsLoading] = useState(true);
-    const [error, setError] = useState("");
+    const employees = useEmployeeStore((state) => state.employees);
+    const isLoading = useEmployeeStore((state) => state.isLoading);
+    const error = useEmployeeStore((state) => state.error);
+    const hasHydrated = useEmployeeStore((state) => state.hasHydrated);
+    const syncEmployees = useEmployeeStore((state) => state.syncEmployess);
+    const deleteEmployee = useEmployeeStore((state) => state.deleteEmployee);
+    // const [employees, setEmployees] = useState([]);
+    // const [isLoading, setIsLoading] = useState(true);
+    // const [error, setError] = useState("");
 
     const [searchQuery, setSearchQuery] = useState("");
     const [departmentFilter, setDepartmentFilter] = useState("");
@@ -39,46 +46,13 @@ export default function EmployeesPage() {
     const departmentOptions = useMemo(() => getDepartmentOptions(), []);
 
     useEffect(() => {
-        let active = true;
-
-        async function loadEmployees() {
-            setIsLoading(true);
-            setError("");
-
-            try {
-                const data = await fetchAndSyncEmployees();
-                if (active) {
-                    setEmployees(data);
-                }
-            } catch (err) {
-                if (active) {
-                    setError(err?.message || "Could not load employees.");
-                }
-            } finally {
-                if (active) {
-                    setIsLoading(false);
-                }
-            }
+        if (hasHydrated) {
+            syncEmployees();
         }
+    }, [hasHydrated, syncEmployees]);
 
-        loadEmployees();
-
-        return () => {
-            active = false;
-        };
-    }, []);
-
-    const handleRetry = async () => {
-        setIsLoading(true);
-        setError("");
-        try {
-            const data = await fetchAndSyncEmployees({ forceRefresh: true });
-            setEmployees(data);
-        } catch (err) {
-            setError(err?.message || "Could not reload employees.");
-        } finally {
-            setIsLoading(false);
-        }
+    const handleRetry = () => {
+        syncEmployees({ forceRefresh: true });
     };
 
     const filteredEmployees = useMemo(() => {
@@ -113,8 +87,7 @@ export default function EmployeesPage() {
         if (!employeeToDelete) return;
 
         setIsDeleting(true);
-        const updated = deleteEmployee(employeeToDelete.id);
-        setEmployees(updated);
+        deleteEmployee(employeeToDelete.id);
         setIsDeleting(false);
         setEmployeeToDelete(null);
     };

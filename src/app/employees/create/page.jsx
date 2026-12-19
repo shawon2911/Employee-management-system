@@ -9,6 +9,7 @@ import TextField from "@/components/ui/TextField";
 import Select from "@/components/ui/Select";
 import Button from "@/components/ui/Button";
 import { createEmployee, getDepartmentOptions } from "@/lib/employees";
+import {useEmployeeStore} from "@/store/useEmployeeStore";
 
 const STATUS_OPTIONS = [
     { value: "active", label: "Active" },
@@ -18,6 +19,7 @@ const STATUS_OPTIONS = [
 export default function CreateEmployeePage() {
     const router = useRouter();
     const departmentOptions = useMemo(() => getDepartmentOptions(), []);
+    const addEmployee = useEmployeeStore((state) => state.addEmployee);
 
     const [formData, setFormData] = useState({
         name: "",
@@ -77,7 +79,18 @@ export default function CreateEmployeePage() {
         }
 
         setIsSubmitting(true);
-        createEmployee(formData);
+        const newEmployee = {
+            id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
+            name: formData.name.trim(),
+            email: formData.email.trim(),
+            phone: formData.phone.trim(),
+            department: formData.department,
+            role: formData.role.trim(),
+            city: formData.city.trim(),
+            status: formData.status || "active",
+            joinedAt: formData.joinedAt || new Date().toISOString().slice(0, 10),
+        };
+        addEmployee(newEmployee);
         setIsSubmitting(false);
         router.push("/employees");
         router.refresh();

@@ -15,46 +15,35 @@ import {
     fetchAndSyncEmployees,
     getEmployeeById,
 } from "@/lib/employees";
+import {useEmployeeStore} from "@/store/useEmployeeStore";
 
 
 export default function EmployeeDetailsClient({ employeeId }) {
     const router = useRouter();
     // const employeeId = params?.id;
 
-    const [employee, setEmployee] = useState(null);
-    const [isLoading, setIsLoading] = useState(true);
+    // const [employee, setEmployee] = useState(null);
+
     const [showDeleteDialog, setShowDeleteDialog] = useState(false);
     const [isDeleting, setIsDeleting] = useState(false);
+    const employees = useEmployeeStore((state) => state.employees);
+    const hasHydrated = useEmployeeStore((state) => state.hasHydrated);
+    const isStoreLoading = useEmployeeStore((state) => state.isLoading);
+    const syncEmployees = useEmployeeStore((state) => state.syncEmployess);
+    const updateEmployee = useEmployeeStore((state) => state.updateEmployee);
+    const deleteEmployee = useEmployeeStore((state) => state.deleteEmployee);
 
     useEffect(() => {
-        let active = true;
+        if (!hasHydrated || !employeeId) return;
 
-        async function loadRecord() {
-            if (!employeeId) return;
-            setIsLoading(true);
-
-            let found = getEmployeeById(employeeId);
-            if (!found) {
-                try {
-                    await fetchAndSyncEmployees();
-                    found = getEmployeeById(employeeId);
-                } catch {
-                    found = null;
-                }
-            }
-
-            if (active) {
-                setEmployee(found);
-                setIsLoading(false);
-            }
+        const exists = employees.some((emp) => String(emp.id) === String(employeeId));
+        if (!exists && employees.length === 0) {
+            syncEmployees();
         }
+    }, [hasHydrated, employeeId, employees, syncEmployees]);
 
-        loadRecord();
-
-        return () => {
-            active = false;
-        };
-    }, [employeeId]);
+    const employee = employees.find((emp) => String(emp.id) === String(employeeId)) || null;
+    const isLoading = !hasHydrated || (isStoreLoading && !employee);
 
     const handleConfirmDelete = () => {
         if (!employee) return;

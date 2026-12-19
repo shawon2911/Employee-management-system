@@ -7,6 +7,7 @@ import {fetchAndSyncEmployees} from "@/lib/employees";
 import Button from "@/components/ui/Button";
 import ConfirmationDialog from "@/components/ui/ConfirmationDialog";
 import ThemeToggle from "@/components/ui/ThemeToggle";
+import {useEmployeeStore} from "@/store/useEmployeeStore";
 
 export default function Header({ onMenuClick, user }) {
     const router = useRouter();
@@ -15,7 +16,8 @@ export default function Header({ onMenuClick, user }) {
     const [showResetDialog, setShowResetDialog] = useState(false);
     const [isResetting, setIsResetting] = useState(false);
     const [isProfileOpen, setIsProfileOpen] = useState(false);
-
+    const syncEmployees = useEmployeeStore((state) => state.syncEmployess);
+    const isLoading = useEmployeeStore((state) => state.isLoading);
 
 
 
@@ -31,19 +33,8 @@ export default function Header({ onMenuClick, user }) {
 
 
     const handleConfirmReset = async () => {
-        setIsResetting(true);
-        try {
-            await fetchAndSyncEmployees({ forceRefresh: true });
-            setShowResetDialog(false);
-
-            if (pathname?.startsWith("/employees")) {
-                router.refresh();
-                window.location.reload();
-            }
-        }
-         finally {
-            setIsResetting(false);
-        }
+        await syncEmployees({ forceRefresh: true });
+        setShowResetDialog(false);
     };
 
     return (
@@ -175,6 +166,7 @@ export default function Header({ onMenuClick, user }) {
                 <div className="flex items-center gap-2.5">
                     <Button
                         type="button"
+                        disabled={isLoading}
                         variant="outline"
                         onClick={() => setShowResetDialog(true)}
                         className="border-sky-800/30  hover:border-sky-300- hover:bg-sky-50 hover:text-sky-600"

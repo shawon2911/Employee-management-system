@@ -14,6 +14,7 @@ import {
     getEmployeeById,
     updateEmployee,
 } from "@/lib/employees";
+import {useEmployeeStore} from "@/store/useEmployeeStore";
 
 const STATUS_OPTIONS = [
     { value: "active", label: "Active" },
@@ -23,12 +24,16 @@ const STATUS_OPTIONS = [
 export default function EditEmployeeClient({employeeId}) {
 
     const router = useRouter();
-
+    const employees = useEmployeeStore((state) => state.employees);
+    const isStoreLoading = useEmployeeStore((state) => state.isLoading);
+    const hasHydrated = useEmployeeStore((state) => state.hasHydrated);
+    const syncEmployees = useEmployeeStore((state) => state.syncEmployees);
+    const updateEmployee = useEmployeeStore((state) => state.updateEmployee);
 
     const departmentOptions = useMemo(() => getDepartmentOptions(), []);
 
-    const [employee, setEmployee] = useState(null);
-    const [isLoading, setIsLoading] = useState(true);
+    const [hasInitialized, setHasInitialized] = useState(false);
+
     const [formData, setFormData] = useState({
         name: "",
         email: "",
@@ -40,47 +45,36 @@ export default function EditEmployeeClient({employeeId}) {
     });
     const [errors, setErrors] = useState({});
     const [isSaving, setIsSaving] = useState(false);
+    const employee = useMemo(
+        () => employees.find((emp) => String(emp.id) === String(employeeId)) || null,
+        [employees, employeeId]
+    );
 
     useEffect(() => {
-        let active = true;
+        if (!hasHydrated || !employeeId) return;
 
-        async function loadEmployee() {
-            if (!employeeId) return;
-            setIsLoading(true);
-
-            let found = getEmployeeById(employeeId);
-            if (!found) {
-                try {
-                    await fetchAndSyncEmployees();
-                    found = getEmployeeById(employeeId);
-                } catch {
-                    found = null;
-                }
-            }
-
-            if (active) {
-                setEmployee(found);
-                if (found) {
-                    setFormData({
-                        name: found.name || "",
-                        email: found.email || "",
-                        phone: found.phone || "",
-                        department: found.department || "",
-                        role: found.role || "",
-                        city: found.city || "",
-                        status: found.status === "inactive" ? "inactive" : "active",
-                    });
-                }
-                setIsLoading(false);
-            }
+        if (!employee && employees.length === 0) {
+            syncEmployees();
         }
+    }, [hasHydrated, employeeId, employee, employees.length, syncEmployees]);
 
-        loadEmployee();
+    useEffect(() => {
+        if (employee && !hasInitialized) {
+            setFormData({
+                name: employee.name || "",
+                email: employee.email || "",
+                phone: employee.phone || "",
+                department: employee.department || "",
+                role: employee.role || "",
+                city: employee.city || "",
+                status: employee.status === "inactive" ? "inactive" : "active",
+            });
+            setHasInitialized(true);
+        }
+    }, [employee, hasInitialized]);
 
-        return () => {
-            active = false;
-        };
-    }, [employeeId]);
+    const isLoading = !hasHydrated || (isStoreLoading && !employee);
+
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -138,7 +132,6 @@ export default function EditEmployeeClient({employeeId}) {
         });
 
         router.push(`/employees/${employee.id}`);
-        router.refresh();
     };
 
     return (
